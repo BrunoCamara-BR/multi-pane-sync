@@ -1,30 +1,29 @@
-# VisionMark Annotator — Chrome Web Store private listing
+# Multi-Pane Sync — Chrome Web Store private listing
 
 ## Product details
-- **Name:** VisionMark Annotator
+- **Name:** Multi-Pane Sync
 - **Primary language:** English (United States)
-- **Recommended category:** Workflow & Planning
+- **Recommended category:** Functionality & UI
 - **Visibility:** Private
-- **Audience:** Trusted testers only (for a single-user setup, add the Google Account used on your own devices)
+- **Audience:** Trusted testers only
 
 ## Summary
-Annotate any web page with highlights, Markdown notes, text, drawings, shapes, capture tools, a searchable library, and optional Drive sync.
+Arrange multiple browser windows into a clean workspace and keep their scrolling synchronized across long-running sessions.
 
 ## Detailed description
-VisionMark Annotator is a private web-annotation workspace for Chrome and Chromium-based browsers. It lets you attach persistent visual notes directly to web pages while keeping the browser page usable.
+Multi-Pane Sync creates and manages multi-window browser workspaces with reliable synchronized scrolling.
 
 Main features:
-- layered text highlighting with per-layer management
-- Markdown notes and rich text blocks
-- brush, eraser, and editable shapes
-- page library with thumbnails and navigation back to annotations
-- full-page PNG/JPG capture and browser-native PDF export
-- per-page preferences plus global defaults
-- configurable keyboard shortcuts
-- local-first storage with export/import tools
-- optional Google Drive synchronization between your own computers
+- create 2–8 browser panes
+- side-by-side, stacked, or grid layouts
+- synchronize document or nested-container scrolling
+- pixel-position and proportional-progress sync modes
+- persistent session state that survives Manifest V3 service-worker suspension
+- minimize and restore pane layouts
+- compact in-page controls and a central popup
+- automatic recovery when tabs or windows change
 
-VisionMark is designed as a local-first utility. Annotation records and preferences remain in extension storage unless you explicitly enable Google Drive synchronization. Drive synchronization uses the user's own Google Drive app data area and is not sent to a developer-operated server.
+The extension stores session state locally in the browser. It does not use a developer-operated server, analytics service, advertising network, or remote executable code.
 
 ## Single purpose
-Provide a persistent, local-first annotation workspace for web pages, including visual annotations, page capture, library navigation, and optional user-controlled synchronization of those annotations across the user's devices.
+Create and manage multi-window browser layouts whose scrolling can be synchronized for side-by-side comparison and workflow use.

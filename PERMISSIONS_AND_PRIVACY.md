@@ -1,48 +1,28 @@
-# VisionMark — Privacy tab answers
+# Multi-Pane Sync — Privacy tab answers
 
 ## Permission justifications
 
-### `storage`
-Stores annotations, notes, drawing data, page metadata, thumbnails, interface preferences, sync preferences, and diagnostics locally in the browser.
-
-### `unlimitedStorage`
-VisionMark can store user-created notes, drawings, thumbnails, and attachments that may exceed the small default extension-storage quota. This permission prevents user-created annotation data from being truncated by the normal quota.
+### `windows`
+Required to create, position, minimize, restore, and close the browser windows that make up a multi-pane session.
 
 ### `tabs`
-Used to open VisionMark internal pages, navigate from the Library back to annotated pages, inspect the active tab when requested by the user, coordinate capture, and notify/open tabs that contain VisionMark annotations.
+Required to identify and track the tabs belonging to each pane, observe tab changes, display pane status, and send synchronization commands to the correct pane tabs.
 
-### `activeTab`
-Used when the user explicitly invokes VisionMark on the current tab, especially for tabs that were already open before the extension was installed/reloaded.
+### `storage`
+Stores the active session layout, pane/window/tab identifiers, synchronization settings, window bounds, overlay positions, and the optional default start URL so the session can recover after Manifest V3 service-worker suspension.
 
-### `scripting`
-Used only for user-initiated fallback injection of VisionMark's local content script/CSS into the current eligible tab when the normal declared content script is not already present.
-
-### `downloads`
-Used only when the user explicitly exports or downloads a page capture or VisionMark data/diagnostic file.
-
-### `identity`
-Used for the optional Google Drive sign-in and OAuth flow when the user chooses to enable Drive synchronization.
-
-### Host access: `http://*/*`, `https://*/*`, `file:///*` / `<all_urls>`
-VisionMark is a general-purpose web-page annotation tool and must be able to place, restore, edit, and navigate annotations on the pages the user chooses to annotate. Access is used only for the extension's visible annotation and capture features.
-
-### `https://www.googleapis.com/*`
-Used only for the optional Google Drive `appDataFolder` synchronization feature.
-
-### `https://accounts.google.com/*`
-Used only to complete the user-initiated Google OAuth sign-in flow for optional Drive synchronization.
+### Host access / content script on `<all_urls>`
+Multi-Pane Sync is designed to synchronize scrolling on arbitrary user-selected web pages. The content script detects the document or nested scroll container and applies user-requested synchronized scroll positions. It does not scrape or store page text.
 
 ## Remote code
-**No.** VisionMark does not execute remotely hosted JavaScript, WebAssembly, or other remote executable code. All executable extension code is packaged with the extension. Network access to Google is data/API traffic only.
+**No.** All executable code is packaged with the extension. Multi-Pane Sync does not download or execute remote JavaScript or WebAssembly.
 
 ## Recommended user-data disclosures
-VisionMark handles user data because it operates on web pages, stores page URLs/annotation records, and optionally synchronizes user-created data. Recommended categories to disclose in the current dashboard if presented:
-- Website content and resources
-- Web browsing activity (page URLs associated with annotations/library records)
-- User-generated content (notes, text, highlights, drawings, annotation metadata)
-- Authentication information (Google OAuth access token handled locally when Drive sync is enabled)
+The extension handles a limited amount of browsing/session data locally. Recommended categories to disclose in the current dashboard if presented:
+- Web browsing activity (URLs/titles of tabs participating in the active multi-pane session)
+- Website content and resources (in-page DOM/layout information is inspected only to locate scrollable containers; page text is not collected or stored)
 
-VisionMark does **not** use user data for advertising, profiling, creditworthiness, or sale to third parties.
+No data is sent to a developer-operated server.
 
 ## Data-use certification
-All handled data is used only to provide the extension's stated annotation, capture, library, export/import, and optional synchronization features. Data is not sold and is not used for personalized advertising.
+All handled data is used only to create the user's pane workspace and synchronize scrolling. It is not sold, used for advertising, or used for profiling.

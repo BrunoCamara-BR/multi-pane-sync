@@ -1,11 +1,11 @@
-# VisionMark — reviewer test instructions
+# Multi-Pane Sync — reviewer test instructions
 
-1. Open a normal `https://` web page.
-2. Click the VisionMark toolbar icon and choose **Show VisionMark** if the floating button is not visible.
-3. Use Highlight, Note, Text, Brush, or Shapes to create an annotation.
-4. Open the extension popup and select **Open Library** to see the annotated page.
-5. Use **Go** from the page panel/library to return to an annotation.
-6. Capture can be tested from **Capture page**; PNG/JPG downloads are user initiated and PDF uses the browser's native print flow.
-7. Google Drive is optional. If testing Drive, click **Sign in with Google**, approve the Drive app-data permission, create an annotation, then use **Upload now** / **Download & merge**.
+1. Click the extension toolbar icon.
+2. Choose 2 or 3 panes and a layout, optionally enter a start URL, then click **Start session**.
+3. The extension creates separate browser windows and shows the in-page pane controls.
+4. Scroll one pane; the other enabled panes should follow.
+5. Switch **Scroll mode** between Pixel position and Progress %.
+6. Test **Minimize**, **Restore layout**, and **Close session** from the popup.
+7. A nested `overflow:auto` page can be used to verify that internal scrollers are synchronized as well as normal document scrolling.
 
-No paid account or developer-operated server is required.
+No login, paid account, or external service is required.
